@@ -24,6 +24,30 @@
           "value": "若凝聚规则保持局部补等价性，就可以借由较小图的局部补不等价来判定原图局部补不等价。猜想 16 问的是，只限制被凝聚的各个顶点的外邻点数，是否足以保证这一性质。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectivity excludes empty input vertex types. The definition covers empty C by adding an isolated vertex, full C by producing a singleton, and singleton C by replacing its unique label.",
+        "correspondence": {
+          "conclusion": "Any labelled local-complementation sequence witnessing equivalence of the input graphs implies the existence of a sequence between the two condensations on their shared output vertex set.",
+          "correspondence": "SimpleGraph and Connected express the graph convention, the two Finset filters express the endpoint bounds, and Option over the outside subtype implements the common condensed vertex set.",
+          "definitions": "Definition 4 toggles adjacency among distinct neighbors. Definition 13 keeps the outside induced graph and adds a fresh vertex joined by existential adjacency into the selected set.",
+          "hypotheses": "The inputs are finite simple connected graphs on the same labelled vertex set. The one common condensation set has outside degree at most one per selected vertex in each input graph.",
+          "reviewer": "site-review-4KhUQEVPSPgTUskmgIbQutLHDvTl5WTKfnIve4jlGPI",
+          "scope": "The target is the forward implication in Conjecture 16 for single-set condensation and fixed labels. Lemmas 14–15 have marginal-dimension hypotheses and Appendix C.2 treats further proposed rules.",
+          "source_statement": "Section V, page 13, Conjecture 16 asserts that local complementation equivalence of the given graphs implies local complementation equivalence of their condensations under the stated outside-neighbor bound."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines both graph operations locally. Definitions 4 and 13 supply their source correspondence, and §II.A and §II.C.3 supply the graph and label conventions.",
+        "domains": "The universal domain is every finite labelled vertex set with two simple graphs on it and one finite subset. Decidable equality is available for any finite labelled vertex set.",
+        "evidence": {
+          "audit_sha256": "5c37365fc47b26076ec4fa3e5343bf144049a3e22922f0a3be81b8c1de5c407a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cad000ece6e4cc187b78bf00bf08d64ce18cd4b9b733eb8cf1bb43dd72b1e18d"
+        },
+        "nonvacuity": "Connected identical graphs supply immediate instances. The registered six-vertex pair also satisfies all input premises and shows why the output equivalence is a substantive condition.",
+        "preparer": "site-publication-d45d5ceeb36d7c807f387ac622ab7f2a1413bec5",
+        "reviewer": "site-review-4KhUQEVPSPgTUskmgIbQutLHDvTl5WTKfnIve4jlGPI",
+        "source_sha256": "7da121d274f424c9c3580991eb3e99947e402a849ddeb648c4f7c1ec8a4e274e",
+        "target_digest": "3371a2fe7accc8e8cdf0abc7dc72b3cc3b997832150b9df8d407028338ad3b67"
+      },
       "source": {
         "authors": [
           "Lina Vandré",
@@ -39,7 +63,7 @@
         "revision": "d45d5ceeb36d7c807f387ac622ab7f2a1413bec5",
         "sha256": "7da121d274f424c9c3580991eb3e99947e402a849ddeb648c4f7c1ec8a4e274e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3371a2fe7accc8e8cdf0abc7dc72b3cc3b997832150b9df8d407028338ad3b67"
     }
   }
