@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-001115-32AF-VandreGraphCondensationLCEquivalence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ and $G'$ be finite simple connected graphs on the same labelled vertex set $V$, and let $C \\subseteq V$. In each of the two graphs, suppose every vertex of $C$ has at most one neighbor in $V \\setminus C$.\n\nConjecture 16 asserts that if $G$ and $G'$ are LC-equivalent, then their condensations $G_C$ and $G'_C$ are LC-equivalent.",
+          "title": "Vandré et al. Conjecture 16 on preservation of LC equivalence under graph condensation",
+          "value": "A condensation rule that preserves LC equivalence allows LC inequivalence of smaller graphs to certify LC inequivalence of the original graphs. Conjecture 16 tests whether bounding the outside neighbors of each condensed vertex suffices for such a rule."
+        },
+        "zh": {
+          "statement": "设 $G$ 和 $G'$ 是同一带标号顶点集 $V$ 上的有限简单连通图，且 $C \\subseteq V$。假设在两张图中，$C$ 中的每个顶点在 $V \\setminus C$ 中都至多有一个邻点。\n\n猜想 16 断言，若 $G$ 与 $G'$ 局部补等价，则凝聚所得的 $G_C$ 与 $G'_C$ 也局部补等价。",
+          "title": "Vandré 等人关于图凝聚保持局部补等价性的猜想 16",
+          "value": "若凝聚规则保持局部补等价性，就可以借由较小图的局部补不等价来判定原图局部补不等价。猜想 16 问的是，只限制被凝聚的各个顶点的外邻点数，是否足以保证这一性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lina Vandré",
+          "Jarn de Jong",
+          "Frederik Hahn",
+          "Adam Burchardt",
+          "Otfried Gühne",
+          "Anna Pappa"
+        ],
+        "locator": "arXiv:2406.09956v2, §V, p. 13, Conjecture 16. The paper sets the simple connected graph convention in §II.A, p. 2, defines local complementation in §II.C.2, Definition 4, pp. 4–5, and defines condensation in §V, Definition 13, p. 12.",
+        "path": "README.md",
+        "prior_credit": "Vandré, de Jong, Hahn, Burchardt, Gühne and Pappa state Conjecture 16 in the cited version. The fixed TrureTuring declaration gives a Lean refutation using two connected six-vertex graphs that satisfy the outside-neighbor bound in both graphs.",
+        "revision": "d45d5ceeb36d7c807f387ac622ab7f2a1413bec5",
+        "sha256": "7da121d274f424c9c3580991eb3e99947e402a849ddeb648c4f7c1ec8a4e274e"
+      },
+      "state": "preparing",
+      "target_digest": "3371a2fe7accc8e8cdf0abc7dc72b3cc3b997832150b9df8d407028338ad3b67"
+    }
+  }
 }
