@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ and $G'$ be finite simple connected graphs on the same labelled vertex set $V$, and let $C \\subseteq V$.",
+      "id": "finite-labelled-connected-inputs",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G H : SimpleGraph V) (C : Finset V),\n    G.Connected → H.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each of the two graphs, suppose every vertex of $C$ has at most one neighbor in $V \\setminus C$.",
+      "id": "outside-neighbor-bounds",
+      "lean_fragment": "(∀ s ∈ C, (Finset.univ.filter fun i => i ∉ C ∧ G.Adj s i).card ≤ 1) →\n    (∀ s ∈ C, (Finset.univ.filter fun i => i ∉ C ∧ H.Adj s i).card ≤ 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Local complementation at a vertex toggles adjacency between each pair of its distinct neighbors.",
+      "id": "local-complementation",
+      "lean_fragment": "Adj a b := a ≠ b ∧ (G.Adj a b ↔ ¬ (G.Adj v a ∧ G.Adj v b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "LC equivalence means that a finite sequence of local complementations takes one graph to the other with vertex labels fixed.",
+      "id": "labelled-lc-equivalence",
+      "lean_fragment": "s.foldl VandreConjecture16.lc G\n\ndef VandreConjecture16.LCEquivalent {V : Type} (G H : SimpleGraph V) : Prop :=\n  ∃ s : List V, H = VandreConjecture16.lcSeq G s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To form $G_C$, replace $C$ by a fresh vertex $c$, retain all edges between vertices in $V \\setminus C$, and join $c$ to an outside vertex exactly when that vertex has a neighbor in $C$. Use the same fresh label for both condensations.",
+      "id": "condensation",
+      "lean_fragment": "SimpleGraph (Option {v : V // v ∉ C}) where\n  Adj a b := match a, b with\n    | none, none => False\n    | some i, some j => G.Adj i.val j.val\n    | some i, none => ∃ s ∈ C, G.Adj i.val s\n    | none, some j => ∃ s ∈ C, G.Adj j.val s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 16 asserts that if $G$ and $G'$ are LC-equivalent, then their condensations $G_C$ and $G'_C$ are LC-equivalent.",
+      "id": "preservation-implication",
+      "lean_fragment": "VandreConjecture16.LCEquivalent G H →\n      VandreConjecture16.LCEquivalent (VandreConjecture16.condense G C)\n        (VandreConjecture16.condense H C)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d45d5ceeb36d7c807f387ac622ab7f2a1413bec5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses Conjecture 16 as a universal implication for two connected graphs and one common subset, using the explicit graph operations of Definitions 4 and 13.",
+      "credit": "Vandré, de Jong, Hahn, Burchardt, Gühne and Pappa posed Conjecture 16 in arXiv:2406.09956v2 (2025). The separately cited fixed TrureTuring declaration supplies a six-vertex refutation.",
+      "motivation": "A condensation rule that preserves labelled LC equivalence would let inequivalence of the smaller graphs certify inequivalence of the originals.",
+      "statement": "Let $G$ and $G'$ be finite simple connected graphs on the same labelled vertex set $V$, and let $C \\subseteq V$. In each of the two graphs, suppose every vertex of $C$ has at most one neighbor in $V \\setminus C$.\n\nConjecture 16 asserts that if $G$ and $G'$ are LC-equivalent, then their condensations $G_C$ and $G'_C$ are LC-equivalent.",
+      "title": "Vandré et al. Conjecture 16 on preservation of LC equivalence under graph condensation"
+    },
+    "zh": {
+      "contribution": "冻结目标按定义 4 和定义 13 实现局部补和凝聚，并把猜想 16 写为关于两张有限简单连通图与一个共同顶点子集的全称蕴含。",
+      "credit": "Vandré、de Jong、Hahn、Burchardt、Gühne 和 Pappa 在 arXiv:2406.09956v2（2025）提出猜想 16。另行引用的固定 TrureTuring 声明给出六顶点反例。",
+      "motivation": "若凝聚保持带标号图的局部补等价性，就可以用较小凝聚图的局部补不等价性判定原图的局部补不等价性。",
+      "statement": "设 $G$ 和 $G'$ 是同一带标号顶点集 $V$ 上的有限简单连通图，且 $C \\subseteq V$。假设在两张图中，$C$ 中的每个顶点在 $V \\setminus C$ 中都至多有一个邻点。\n\n猜想 16 断言，若 $G$ 与 $G'$ 局部补等价，则凝聚所得的 $G_C$ 与 $G'_C$ 也局部补等价。",
+      "title": "Vandré 等人关于图凝聚保持局部补等价性的猜想 16"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-001115-32AF-VandreGraphCondensationLCEquivalence",
+  "review_scope": {
+    "boundary_cases": "Connectivity excludes empty input vertex types. The definition covers empty C by adding an isolated vertex, full C by producing a singleton, and singleton C by replacing its unique label.",
+    "correspondence": {
+      "conclusion": "Any labelled local-complementation sequence witnessing equivalence of the input graphs implies the existence of a sequence between the two condensations on their shared output vertex set.",
+      "correspondence": "SimpleGraph and Connected express the graph convention, the two Finset filters express the endpoint bounds, and Option over the outside subtype implements the common condensed vertex set.",
+      "definitions": "Definition 4 toggles adjacency among distinct neighbors. Definition 13 keeps the outside induced graph and adds a fresh vertex joined by existential adjacency into the selected set.",
+      "hypotheses": "The inputs are finite simple connected graphs on the same labelled vertex set. The one common condensation set has outside degree at most one per selected vertex in each input graph.",
+      "reviewer": "site-review-4KhUQEVPSPgTUskmgIbQutLHDvTl5WTKfnIve4jlGPI",
+      "scope": "The target is the forward implication in Conjecture 16 for single-set condensation and fixed labels. Lemmas 14–15 have marginal-dimension hypotheses and Appendix C.2 treats further proposed rules.",
+      "source_statement": "Section V, page 13, Conjecture 16 asserts that local complementation equivalence of the given graphs implies local complementation equivalence of their condensations under the stated outside-neighbor bound."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines both graph operations locally. Definitions 4 and 13 supply their source correspondence, and §II.A and §II.C.3 supply the graph and label conventions.",
+    "domains": "The universal domain is every finite labelled vertex set with two simple graphs on it and one finite subset. Decidable equality is available for any finite labelled vertex set.",
+    "nonvacuity": "Connected identical graphs supply immediate instances. The registered six-vertex pair also satisfies all input premises and shows why the output equivalence is a substantive condition.",
+    "preparer": "site-publication-d45d5ceeb36d7c807f387ac622ab7f2a1413bec5",
+    "reviewer": "site-review-4KhUQEVPSPgTUskmgIbQutLHDvTl5WTKfnIve4jlGPI",
+    "source_sha256": "7da121d274f424c9c3580991eb3e99947e402a849ddeb648c4f7c1ec8a4e274e",
+    "target_digest": "3371a2fe7accc8e8cdf0abc7dc72b3cc3b997832150b9df8d407028338ad3b67"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lina Vandré",
+      "Jarn de Jong",
+      "Frederik Hahn",
+      "Adam Burchardt",
+      "Otfried Gühne",
+      "Anna Pappa"
+    ],
+    "locator": "arXiv:2406.09956v2, §V, p. 13, Conjecture 16. The paper sets the simple connected graph convention in §II.A, p. 2, defines local complementation in §II.C.2, Definition 4, pp. 4–5, and defines condensation in §V, Definition 13, p. 12.",
+    "path": "README.md",
+    "prior_credit": "Vandré, de Jong, Hahn, Burchardt, Gühne and Pappa state Conjecture 16 in the cited version. The fixed TrureTuring declaration gives a Lean refutation using two connected six-vertex graphs that satisfy the outside-neighbor bound in both graphs.",
+    "revision": "d45d5ceeb36d7c807f387ac622ab7f2a1413bec5",
+    "sha256": "7da121d274f424c9c3580991eb3e99947e402a849ddeb648c4f7c1ec8a4e274e"
+  },
+  "source_digest": "7da121d274f424c9c3580991eb3e99947e402a849ddeb648c4f7c1ec8a4e274e",
+  "sources": {
+    "README.md": {
+      "sha256": "7da121d274f424c9c3580991eb3e99947e402a849ddeb648c4f7c1ec8a4e274e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Toggle adjacency between distinct neighbors of the pivot. -/\ndef VandreConjecture16.lc {V : Type} (G : SimpleGraph V) (v : V) : SimpleGraph V where\n  Adj a b := a ≠ b ∧ (G.Adj a b ↔ ¬ (G.Adj v a ∧ G.Adj v b))\n  symm := ⟨fun _ _ h => ⟨h.1.symm, by rw [G.adj_comm, and_comm]; exact h.2⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\ndef VandreConjecture16.lcSeq {V : Type} (G : SimpleGraph V) (s : List V) : SimpleGraph V :=\n  s.foldl VandreConjecture16.lc G\n\ndef VandreConjecture16.LCEquivalent {V : Type} (G H : SimpleGraph V) : Prop :=\n  ∃ s : List V, H = VandreConjecture16.lcSeq G s\n\n/-- Condensation in Definition 13. The fresh vertex is represented by none. -/\ndef VandreConjecture16.condense {V : Type} (G : SimpleGraph V) (C : Finset V) :\n    SimpleGraph (Option {v : V // v ∉ C}) where\n  Adj a b := match a, b with\n    | none, none => False\n    | some i, some j => G.Adj i.val j.val\n    | some i, none => ∃ s ∈ C, G.Adj i.val s\n    | none, some j => ∃ s ∈ C, G.Adj j.val s\n  symm := ⟨by\n    intro a b h\n    cases a <;> cases b\n    · exact h\n    · exact h\n    · exact h\n    · exact h.symm⟩\n  loopless := ⟨by intro a; cases a <;> simp [G.loopless.irrefl]⟩\n\nopen Classical in\n/-- Conjecture 16 for two connected graphs satisfying the bound on outside neighbors. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G H : SimpleGraph V) (C : Finset V),\n    G.Connected → H.Connected →\n    (∀ s ∈ C, (Finset.univ.filter fun i => i ∉ C ∧ G.Adj s i).card ≤ 1) →\n    (∀ s ∈ C, (Finset.univ.filter fun i => i ∉ C ∧ H.Adj s i).card ≤ 1) →\n    VandreConjecture16.LCEquivalent G H →\n      VandreConjecture16.LCEquivalent (VandreConjecture16.condense G C)\n        (VandreConjecture16.condense H C)\n",
+    "state": "preparing",
+    "target_digest": "3371a2fe7accc8e8cdf0abc7dc72b3cc3b997832150b9df8d407028338ad3b67"
+  },
+  "target_id": "proposition"
+}

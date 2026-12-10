@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Connected premises require an inhabited vertex type, and the one-vertex connected case is included.",
+      "clause": "finite-labelled-connected-inputs",
+      "conclusion": "The shared type V supplies fixed labels for the comparison of the input graphs and for the choice of C.",
+      "definitions": "SimpleGraph supplies symmetric loopless adjacency, and a Finset of vertices represents the chosen subset without multiplicity.",
+      "dependencies": "Mathlib supplies SimpleGraph, Connected and the finite-set operations. DecidableEq supports carrying out finite-set membership tests.",
+      "hypotheses": "The two Connected premises implement the paper-wide simple connected graph convention in §II.A, page 2.",
+      "nonvacuity": "Taking both graphs to be the same one-vertex graph and C to be its full vertex set satisfies connectivity and both bounds.",
+      "quantifiers": "The universal binders range over a finite vertex type, an ordered pair of graphs on it and one common vertex subset.",
+      "scope_and_credit": "The connected-input convention is from §II.A. The fixed-label reading follows the particular set C in §V and the distinction in §II.C.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When C is empty the vertex condition is vacuous. When C is full each outside-neighbor count is zero.",
+      "clause": "outside-neighbor-bounds",
+      "conclusion": "These premises supply the endpoint bounds needed to apply the implication from input LC equivalence to condensed LC equivalence.",
+      "definitions": "The filter retains exactly those vertices i that are outside C and adjacent to s in the corresponding input graph.",
+      "dependencies": "Finset.univ enumerates the finite type V. Finset.filter and card count vertices with the membership and adjacency predicates.",
+      "hypotheses": "Both endpoint graphs satisfy cardinality at most one for each s. Edges inside C contribute zero to each count.",
+      "nonvacuity": "The registered six-vertex witness in the fixed upstream dossier has one outside neighbor for each of its three selected vertices in both endpoints.",
+      "quantifiers": "For each vertex s belonging to C, a separate filter and cardinality bound are taken in G and in H.",
+      "scope_and_credit": "The paired condition expresses the symmetric endpoint reading of Conjecture 16. Its quantifiers apply to the compared graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a equals b the leading inequality excludes a loop. A pair incident to v fails the joint neighbor test by looplessness.",
+      "clause": "local-complementation",
+      "conclusion": "The output changes adjacency exactly for pairs of distinct neighbors of v and retains every other adjacency.",
+      "definitions": "If both labels neighbor v then the biconditional requires original adjacency to be false. Otherwise it requires original adjacency to be true.",
+      "dependencies": "The frozen adjacency rule uses SimpleGraph and propositional connectives. Its symmetry and looplessness are supplied in the definition.",
+      "hypotheses": "SimpleGraph adjacency is symmetric and loopless in the input, and the pivot is an arbitrary vertex of its type.",
+      "nonvacuity": "A pivot with two distinct neighbors changes the edge between them. At a pivot of degree zero or one, the graph stays equal.",
+      "quantifiers": "For any chosen pivot v and pair of distinct labels a and b, the adjacency rule tests their two incidences with v.",
+      "scope_and_credit": "The neighborhood toggle is Definition 4 and equation (10) on pages 4–5. Page 5 credits the Clifford correspondence to reference [10].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list witnesses equality of endpoints. Each local complementation is an involution, so the list can be reversed for reverse reachability.",
+      "clause": "labelled-lc-equivalence",
+      "conclusion": "The relation holds precisely when the second graph is reachable from the first by a finite list of local complementations.",
+      "definitions": "The left fold applies local complementations in list order starting at G and demands equality with H on those labels.",
+      "dependencies": "The relation uses List.foldl and the frozen lc definition. Equality of SimpleGraph values compares adjacency at fixed labels.",
+      "hypotheses": "Both arguments have the same vertex type. Endpoints meet the bound when this relation is used in the target.",
+      "nonvacuity": "A one-step list witnesses reachability from a labelled three-vertex path to the triangle by pivoting at the middle label.",
+      "quantifiers": "The existential witness is any finite list of labels of the shared vertex type, including repetitions.",
+      "scope_and_credit": "The graph reachability relation is the local-complementation orbit described in §II.C.2, with the labelled convention of §II.C.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty C adds an isolated label, and a full C yields a single loopless vertex. A singleton C changes only the chosen label.",
+      "clause": "condensation",
+      "conclusion": "The resulting graph has the old outside edges and exactly one edge to the new label for each outside vertex having any neighbor in C.",
+      "definitions": "The some labels keep the outside vertices and their mutual adjacencies. The none label is fresh and attaches by an existential test over C.",
+      "dependencies": "The Option type over a subtype supplies the disjoint union in Definition 13. Input symmetry makes the two mixed cases consistent.",
+      "hypotheses": "The definition accepts any Finset C of input labels. It uses the same Option vertex type for the two graphs in the target.",
+      "nonvacuity": "When C contains a vertex adjacent to an outside vertex, the definition gives an edge from the corresponding some label to none.",
+      "quantifiers": "For each input graph and set C, adjacency of any two output labels is determined by their Option constructors.",
+      "scope_and_credit": "This is the single-set condensation of Definition 13 on page 12. The paper also mentions a separate extension to multiple sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a full condensation set the two outputs are the same one-vertex graph, so the empty list witnesses the conclusion.",
+      "clause": "preservation-implication",
+      "conclusion": "The required output is reachability of the second condensed graph from the first on their common labelled vertex type.",
+      "definitions": "Both uses of LCEquivalent employ finite lists of pivots. Both condensations are built with the same set and fresh label.",
+      "dependencies": "The target uses the preceding local definitions and Mathlib. The separately cited result supplies the negation for a proof submission.",
+      "hypotheses": "The original graphs must be connected, meet their respective outside-neighbor bounds and be reachable by local complementation.",
+      "nonvacuity": "The original endpoints of the fixed six-vertex example meet every premise, with a supplied finite reachability witness for the input.",
+      "quantifiers": "The implication is asserted for every finite labelled pair and common subset that satisfy the four preceding premises.",
+      "scope_and_credit": "Vandré, de Jong, Hahn, Burchardt, Gühne and Pappa posed the forward implication as Conjecture 16. The later Lean refutation is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cad000ece6e4cc187b78bf00bf08d64ce18cd4b9b733eb8cf1bb43dd72b1e18d",
+  "repository": "lean4human/L4H-20261210-001115-32AF-VandreGraphCondensationLCEquivalence",
+  "reviewer_operation": "site-review-4KhUQEVPSPgTUskmgIbQutLHDvTl5WTKfnIve4jlGPI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement, definitions and assumptions were checked against §II.A page 2, Definition 4 and §II.C.3 pages 4–5, Definition 13 page 12 and the complete Conjecture 16 in §V page 13. The six clauses account for the shared finite labelled domain, connectedness, both endpoint bounds, the graph operations and the asserted implication. Definition 13 uses a shared fresh label in the two condensations. The source compares the endpoints, so the sequence witnessing input equivalence ranges over all finite pivot lists. The neighboring preservation lemmas and Appendix C.2 address other hypotheses. In v2 the authors pose Conjecture 16, and the separately credited fixed TrureTuring result provides its negation.",
+  "source_digest": "7da121d274f424c9c3580991eb3e99947e402a849ddeb648c4f7c1ec8a4e274e",
+  "target_id": "proposition"
+}
